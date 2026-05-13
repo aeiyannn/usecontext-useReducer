@@ -6,7 +6,7 @@ import { CartContext } from '@/Context/cart'
 
 function Cart() {
    const { isOpenCanvas, setOpenCanvas } = useContext(offCanvasContext)
-   const { state } = useContext(CartContext)
+   const { state, dispatch } = useContext(CartContext)
    console.log(state)
    //  function setDrawerOpen(){
    //      setIsOpen(true)
@@ -14,6 +14,25 @@ function Cart() {
 
    function setDrawerClose() {
       setOpenCanvas(false)
+   }
+   function getSubTotal() {
+      const price = state.reduce((acc, num) => {
+         return acc + num.price
+      }, 0)
+      console.log("test")
+      return price
+   }
+   function deleteData(data) {
+      dispatch({
+         type: "deleteProduct",
+         data: data
+      })
+   }
+
+   function deleteAllProduct(){
+      dispatch({
+         type:"deleteAllProduct"
+      })
    }
    return (
       <div>
@@ -42,11 +61,11 @@ function Cart() {
                      <div class="flow-root">
                         <ul role="list" class="-my-6 divide-y divide-gray-200">
 
-                           {state.map((v,i) => {
+                           {state.map((v, i) => {
                               return (
                                  <li class="flex py-6">
                                     <div class="size-24 shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                       <img src="https://tailwindcss.com/plus-assets/img/ecommerce-images/shopping-cart-page-04-product-01.jpg" alt="Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt." class="size-full object-cover" />
+                                       <img src={v.img} alt="Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt." class="size-full object-cover" />
                                     </div>
 
                                     <div class="ml-4 flex flex-1 flex-col">
@@ -63,7 +82,7 @@ function Cart() {
                                           <p class="text-gray-500">Qty 1</p>
 
                                           <div class="flex">
-                                             <button type="button" class="font-medium text-indigo-600 hover:text-indigo-500">Remove</button>
+                                             <button onClick={() => deleteData(v)} type="button" class="font-medium text-indigo-600 hover:text-indigo-500">Remove</button>
                                           </div>
                                        </div>
                                     </div>
@@ -79,7 +98,7 @@ function Cart() {
                <div class="border-t border-gray-200 px-4 py-6 sm:px-6">
                   <div class="flex justify-between text-base font-medium text-gray-900">
                      <p>Subtotal</p>
-                     <p>$262.00</p>
+                     <p>{getSubTotal()}</p>
                   </div>
                   <p class="mt-0.5 text-sm text-gray-500">Shipping and taxes calculated at checkout.</p>
                   <div class="mt-6">
@@ -87,9 +106,8 @@ function Cart() {
                   </div>
                   <div class="mt-6 flex justify-center text-center text-sm text-gray-500">
                      <p>
-                        or
-                        <button type="button" command="close" commandfor="drawer" class="font-medium text-indigo-600 hover:text-indigo-500">
-                           Continue Shopping
+                        <button onClick={deleteAllProduct} type="button" command="close" commandfor="drawer" class="font-medium text-indigo-600 hover:text-indigo-500">
+                           Clear Cart
                            <span aria-hidden="true"> &rarr;</span>
                         </button>
                      </p>
