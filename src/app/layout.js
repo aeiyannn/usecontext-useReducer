@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/Components/Navbar";
 import { OffCanvasProvider } from "@/Context/canvas";
 import { CartProvider } from "@/Context/cart";
+import Cart from "@/Components/Cart";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
         <OffCanvasProvider>
           <Navbar/>
           {children}
+           <Cart/>
         </OffCanvasProvider>
         </CartProvider>
       </body>

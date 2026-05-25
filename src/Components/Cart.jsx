@@ -65,7 +65,7 @@ function Cart() {
                               return (
                                  <li class="flex py-6">
                                     <div class="size-24 shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                       <img src={v.img} alt="Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt." class="size-full object-cover" />
+                                       <img src={v.imgUrl} alt="Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt." class="size-full object-cover" />
                                     </div>
 
                                     <div class="ml-4 flex flex-1 flex-col">
